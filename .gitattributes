@@ -1,0 +1,2 @@
+# Keep the source and data digests reproducible on every platform.
+* text=auto eol=lf
