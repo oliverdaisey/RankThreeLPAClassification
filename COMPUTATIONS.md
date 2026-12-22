@@ -6,9 +6,9 @@ The proof uses two calculations with different inputs. The first lists the possi
 
 | Result                                                 | Check                                                                                                                                     | Implementation                                                                                |
 | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| [Proposition 6.3](#rank-two-cycles-and-components)     | Each of the 68,332 surviving decorated states has one successor in each mutation direction.                                               | [Newton polygons](sage-check/polygons.py) and [rank two cycles](sage-check/cycles.py)         |
-| [Proposition 7.3](#counting-clusters)                  | Of the 567 components, 559 are positive. The largest possible number of clusters is 90.                                                   | [Components and cluster counts](sage-check/upper.py)                                          |
-| [Proposition 8.4](#verifying-the-explicit-seeds)       | Explicit seeds realise every positive component. These give 245 types, and the examples containing a weak seed give six further types.    | [Seed verification](sage-check/replay.py) and [comparison](sage-check/verify.py)              |
+| [Proposition 6.4](#rank-two-cycles-and-components)     | Each of the 68,332 surviving decorated states has one successor in each mutation direction.                                               | [Newton polygons](sage-check/polygons.py) and [rank two cycles](sage-check/cycles.py)         |
+| [Proposition 7.4](#counting-clusters)                  | Of the 567 components, 559 are positive. The largest possible number of clusters is 90.                                                   | [Components and cluster counts](sage-check/upper.py)                                          |
+| [Proposition 8.6](#verifying-the-explicit-seeds)       | Explicit seeds realise every positive component. These give 245 types, and the examples containing a weak seed give six further types.    | [Seed verification](sage-check/replay.py) and [comparison](sage-check/verify.py)              |
 | [Section 9 and Appendix B](#identifying-the-polytopes) | Including the three additional types with constant exchange polynomials gives 254 types. Each has the prescribed vertex–facet incidences. | [Catalogue](proof/catalogue.json) and [rational coordinates](proof/rational-coordinates.json) |
 
 ## Running the verification
@@ -185,7 +185,7 @@ For the three additional examples of Section 4, the exchange polynomials are the
 
 The function `decorations` visits all six labellings of each triangle in an all-strong example. It walks around each of the three vertices to recover the cycle words and counts how often each triple of words occurs. At this stage a polygon is stored as a list of vertices.
 
-The 559 all-strong examples give pairwise disjoint nonempty sets of decorated states. Each set is a whole positive component by Lemma 6.2 and Proposition 7.1. Since Proposition 7.3 gives exactly 559 positive components, every one occurs. This argument does not depend on any numbering of states.
+The 559 all-strong examples give pairwise disjoint nonempty sets of decorated states. Each set is a whole positive component by Lemma 6.3 and Proposition 7.1. Since Proposition 7.4 gives exactly 559 positive components, every one occurs. This argument does not depend on any numbering of states.
 
 To compare the results state by state, `match` in [`verify.py`](sage-check/verify.py) reconstructs the three cycle words from the mutation and transposition targets in `flags.csv`. It uses SageMath's `integral_points` to convert the polygons obtained from the seeds into the [integer encoding](#encoding-and-enumerating-the-polygons) used by the enumeration.
 

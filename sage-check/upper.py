@@ -1,4 +1,4 @@
-"""Propositions 6.3 and 7.3. Run sage -python sage-check/upper.py [directory].
+"""Propositions 6.4 and 7.4. Run sage -python sage-check/upper.py [directory].
 
 There are no mathematical input files. The optional argument is solely
 an output directory for flags.csv and orbits.csv.
